@@ -6,18 +6,15 @@ botoesCurtir.forEach(function(botaoCurtir){
         const contador = botaoCurtir.querySelector("span");
         if(curtiu === false){
             contador.textContent++;
-            curtiu = true; }
-            else{
-                contador.textContent--;
-                curtiu = false;
+            curtiu = true;
+        } else {
+            contador.textContent--;
+            curtiu = false;
         }
     }
 });
 
-
-
-
-const bntTema = document.querySelector(.btn-tema);
+const btnTema = document.querySelector(".btn-tema");
 btnTema.addEventListener("click", mudarTema);
 function mudarTema(){
     document.body.classList.toggle("tema-escuro");

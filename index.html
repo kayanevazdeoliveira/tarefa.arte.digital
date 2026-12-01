@@ -31,7 +31,7 @@
             <figure>
                 <img src="imagem_1.webp" alt="Uma pinha levemente descascada, recém-caída do pinheiro.">
                 <figcaption>
-                    <a href="https://www.canalrural.com.br/agricultura/rastreabilidade-e-indicacao-geografica-vao-impulsionar-cadeia-produtiva-do-pinhao/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://canalrural.com.br" target="_blank" rel="noopener noreferrer">
                         Fonte: Canal Rural
                     </a>
                 </figcaption>
@@ -52,7 +52,7 @@
             <figure>
                 <img src="imagem_2.png" alt="Uma araucária, árvore cujo fruto é o pinhão.">
                 <figcaption>
-                    <a href="https://www.escoladebotanica.com.br/post/araucaria" target="_blank" rel="noopener noreferrer">
+                    <a href="https://escoladebotanica.com.br" target="_blank" rel="noopener noreferrer">
                         Fonte: Escola de Botânica
                     </a>
                 </figcaption>
@@ -73,7 +73,7 @@
             <figure>
                 <img src="imagem_3.jpeg" alt="Gralha-Azul, ave símbolo do Paraná, com um pinhão no bico.">
                 <figcaption>
-                    <a href="https://www.prcultura.pr.gov.br/Pagina/Guardia-das-Araucarias" target="_blank" rel="noopener noreferrer">
+                    <a href="https://prcultura.pr.gov.br" target="_blank" rel="noopener noreferrer">
                         Fonte: Paraná Cultura
                     </a>
                 </figcaption>
@@ -109,7 +109,7 @@
                 <figure>
                     <img src="imagem_4.jpg" alt="Prato de entrevero de pinhão">
                     <figcaption>
-                        <a href="https://www.em.com.br/degusta/2026/07/7456676-barreado-e-pinhao-5-pratos-da-culinaria-do-parana-que-voce-precisa-provar.html" target="_blank" rel="noopener noreferrer">
+                        <a href="https://em.com.br" target="_blank" rel="noopener noreferrer">
                             Acessar referência: Entrevero de Pinhão
                         </a>
                     </figcaption>
@@ -118,7 +118,7 @@
                 <figure>
                     <img src="imagem_5.jpg" alt="Prato de pierogi">
                     <figcaption>
-                        <a href="https://www.em.com.br/degusta/2026/07/7456676-barreado-e-pinhao-5-pratos-da-culinaria-do-parana-que-voce-precisa-provar.html" target="_blank" rel="noopener noreferrer">
+                        <a href="https://em.com.br" target="_blank" rel="noopener noreferrer">
                             Acessar referência: Pierogi
                         </a>
                     </figcaption>
@@ -127,7 +127,7 @@
                 <figure>
                     <img src="imagem_6.jpg" alt="Prato de barreado">
                     <figcaption>
-                        <a href="https://www.em.com.br/degusta/2026/07/7456676-barreado-e-pinhao-5-pratos-da-culinaria-do-parana-que-voce-precisa-provar.html" target="_blank" rel="noopener noreferrer">
+                        <a href="https://em.com.br" target="_blank" rel="noopener noreferrer">
                             Acessar referência: Barreado
                         </a>
                     </figcaption>
@@ -145,6 +145,31 @@
     <button class="btn-tema" aria-label="Alternar entre tema claro e escuro">
         🌖
     </button>
+
+    <script>
+        const botoesCurtir = document.querySelectorAll('.curtir');
+
+        botoesCurtir.forEach(botao => {
+            botao.addEventListener('click', () => {
+                const contador = botao.querySelector('span');
+                let curtidas = Number(contador.textContent);
+                curtidas++;
+                contador.textContent = ' ' + curtidas;
+            });
+        });
+
+        const btnTema = document.querySelector('.btn-tema');
+
+        btnTema.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                btnTema.textContent = '☀️';
+            } else {
+                btnTema.textContent = '🌖';
+            }
+        });
+    </script>
 
 </body>
 </html>
