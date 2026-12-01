@@ -147,28 +147,32 @@
     </button>
 
     <script>
-        const botoesCurtir = document.querySelectorAll('.curtir');
-
-        botoesCurtir.forEach(botao => {
-            botao.addEventListener('click', () => {
-                const contador = botao.querySelector('span');
-                let curtidas = Number(contador.textContent);
-                curtidas++;
-                contador.textContent = ' ' + curtidas;
-            });
-        });
-
-        const btnTema = document.querySelector('.btn-tema');
-
-        btnTema.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            
-            if (document.body.classList.contains('dark-mode')) {
-                btnTema.textContent = '☀️';
-            } else {
-                btnTema.textContent = '🌖';
+        const botoesCurtir = document.querySelectorAll(".curtir");
+        botoesCurtir.forEach(function(botaoCurtir){
+            let curtiu = false;
+            botaoCurtir.addEventListener("click", curtir);
+            function curtir(){
+                const contador = botaoCurtir.querySelector("span");
+                if(curtiu === false){
+                    contador.textContent = " 1";
+                    curtiu = true;
+                } else {
+                    contador.textContent = " 0";
+                    curtiu = false;
+                }
             }
         });
+
+        const btnTema = document.querySelector(".btn-tema");
+        btnTema.addEventListener("click", mudarTema);
+        function mudarTema(){
+            document.body.classList.toggle("tema-escuro");
+            if (document.body.classList.contains("tema-escuro")) {
+                btnTema.textContent = "☀️";
+            } else {
+                btnTema.textContent = "🌖";
+            }
+        }
     </script>
 
 </body>
